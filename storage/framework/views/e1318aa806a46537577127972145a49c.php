@@ -1,0 +1,19 @@
+<?php $__env->startSection('title', 'Admin dashboard'); ?>
+
+<?php $__env->startSection('content'); ?>
+    <div class="section-heading records-title-row"><div><p class="eyebrow">ADMINISTRATION · PAYMENTS</p><h1>Admin dashboard</h1><p class="page-subtitle">Manage calibration records and confirm service payments.</p></div><a class="button button-dark" href="<?php echo e(route('admin.payments')); ?>">Open payments <span>→</span></a></div>
+    <section class="stat-grid admin-stat-grid">
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Calibration records</span><span class="stat-symbol">▤</span></div><div class="stat-number"><?php echo e($recordCount); ?></div><div class="stat-note">In the equipment register</div></article>
+        <article class="stat-card stat-soon"><div class="stat-top"><span class="stat-label">Payments pending</span><span class="status-dot"></span></div><div class="stat-number"><?php echo e($pendingCount); ?></div><div class="stat-note">Awaiting manual confirmation</div></article>
+        <article class="stat-card stat-current"><div class="stat-top"><span class="stat-label">Payments confirmed</span><span class="status-dot"></span></div><div class="stat-number"><?php echo e($paidCount); ?></div><div class="stat-note">Receipts available online</div></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-label">Confirmed total</span><span class="stat-symbol">₹</span></div><div class="stat-number stat-money">₹<?php echo e(number_format($paidTotal, 2)); ?></div><div class="stat-note">INR received</div></article>
+    </section>
+    <section class="table-panel dashboard-table"><div class="panel-heading"><div><p class="eyebrow">ACTION REQUIRED</p><h2>Pending payment confirmation</h2></div><a class="button button-outline" href="<?php echo e(route('admin.payments', ['status' => 'pending'])); ?>">View pending <span>→</span></a></div>
+        <?php if($pendingRecords->isEmpty()): ?><div class="empty-state"><span class="empty-icon">✓</span><h3>All payments are confirmed</h3><p>There are no pending payments to review.</p></div><?php else: ?>
+            <div class="table-wrap"><table class="records-table admin-table"><thead><tr><th>Equipment / asset</th><th>Department</th><th>Technician</th><th>Amount</th><th>Payment</th><th>Action</th></tr></thead><tbody><?php $__currentLoopData = $pendingRecords; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $record): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?><tr><td><div class="equipment-cell"><span class="equipment-icon">✚</span><span><strong><?php echo e($record->equipment_name); ?></strong><small><?php echo e($record->asset_number); ?></small></span></div></td><td><?php echo e($record->department); ?></td><td><?php echo e($record->responsible_technician); ?></td><td class="due-date">₹<?php echo e(number_format((float) $record->fee_amount, 2)); ?></td><td><span class="status-pill status-due-soon"><i></i>Pending</span></td><td><a class="row-action-link" href="<?php echo e(route('admin.payments')); ?>">Review</a></td></tr><?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?></tbody></table></div>
+        <?php endif; ?>
+    </section>
+    <p class="date-note"><span>ⓘ</span> Payments are marked paid only after an administrator confirms receipt outside this app.</p>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.app', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\laragon\www\calibration-management-system\resources\views/admin/dashboard.blade.php ENDPATH**/ ?>
